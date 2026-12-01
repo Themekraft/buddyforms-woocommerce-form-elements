@@ -11,23 +11,50 @@ jQuery('#woocommerce-product-data').prepend(
         'class': 'woo_general_loader'
     }).text('loading...')
 );
+/**
+ * Return the form a submit button belongs to.
+ *
+ * Uses the button's own form first, then the closest form, then the
+ * BuddyForms form named in the button's data-target attribute.
+ *
+ * @param button
+ * @returns {jQuery}
+ */
+function bf_woo_get_submitted_form(button) {
+    if (button.form) {
+        return jQuery(button.form);
+    }
+    var form = jQuery(button).closest('form');
+    if (form.length === 0 && jQuery(button).data('target')) {
+        form = jQuery("form[id='buddyforms_form_" + jQuery(button).data('target') + "']");
+    }
+    return form;
+}
+
 jQuery(".bf-submit").on('click',function(event){
 
     var validation_message = '';
     var continue_submit = true;
-    var visible_tabs = jQuery('ul.wc-tabs li:visible');
+    // Only check the form being submitted. Required fields elsewhere on the
+    // page (for example the core Search block in a theme header or footer)
+    // must not block the submission.
+    var submitted_form = bf_woo_get_submitted_form(this);
+    if (submitted_form.length === 0) {
+        return true;
+    }
+    var visible_tabs = submitted_form.find('ul.wc-tabs li:visible');
     visible_tabs.each(function (index, value) {
         visible_tabs.removeClass('active');
         jQuery(value).addClass('active').find('a').click();
 
-        jQuery('input,textarea,select').filter('[required]:visible').each(function(i, requiredField){
+        submitted_form.find('input,textarea,select').filter('[required]:visible').each(function(i, requiredField){
 
             if(jQuery(requiredField).val()=='')
             {
                 //This is to garantee that the rules of the form will
                 //execute when the page contains more than one form
 
-                var formSlug = jQuery('input[name="form_slug"]');
+                var formSlug = submitted_form.find('input[name="form_slug"]');
                 if (formSlug.length > 0 && formSlug.val()) {
                     var buddyformsForm = jQuery("form[id='buddyforms_form_" + formSlug.val() + "']");
                     var validator = jQuery( buddyformsForm ).validate();
