@@ -3,9 +3,9 @@
 Contributors: svenl77, konradS, buddyforms, themekraft, gfirem
 Tags: woocommerce, buddyforms, frontend products, vendors, buddypress
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.16-beta.1
+Stable tag: 1.5.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,13 @@ It should work with every theme. Please let us know if you run into an issue wit
 
 
 == Changelog ==
+= 1.5.16 - 1 Dec 2026 =
+* Fixed product forms that could not be submitted when the page had an empty required field outside the form, such as the Search block in the theme header or footer.
+* Fixed PHP warnings from the WooCommerce product data box in the admin submission view.
+* The product link and title in the submissions list are now escaped.
+* Rewrote the plugin description.
+* Tested up to WordPress 7.2.
+
 = 1.5.15 - 20 Nov 2026 =
 * Security: product type, prices and SKU fixed in the form are now applied when the product is saved.
 
