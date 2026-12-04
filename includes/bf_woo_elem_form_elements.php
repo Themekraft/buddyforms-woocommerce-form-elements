@@ -245,8 +245,7 @@ class bf_woo_elem_form_element {
 			echo "</div>\n";
 			echo "</div>\n";
 			echo "</div>\n";
-			$get_contents = ob_get_contents();
-			ob_clean();
+			$get_contents = ob_get_clean();
 
 			$form->addElement( new Element_HTML( $this->defer_box_markup( $get_contents, $id ) ) );
 		}
@@ -723,7 +722,7 @@ class bf_woo_elem_form_element {
 		);
 
 		wp_localize_script( 'wc-admin-meta-boxes', 'woocommerce_admin_meta_boxes', $params );
-		ob_clean();
+		ob_end_clean();
 
 	}
 
